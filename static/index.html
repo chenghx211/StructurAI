@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StructurAI - 数据结构课程教学智能体</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="container">
+    <!-- 左侧可视化面板 -->
+    <div class="visual-panel">
+        <div class="module-buttons">
+            <button class="module-btn" data-module="hash">🔍 哈希表</button>
+            <button class="module-btn" data-module="list">🔗 链表</button>
+            <button class="module-btn" data-module="stack">📚 栈</button>
+            <button class="module-btn" data-module="queue">📋 队列</button>
+            <button class="module-btn" data-module="tree">🌳 二叉树</button>
+            <button class="module-btn" data-module="heap">🗃️ 堆</button>
+            <button class="module-btn" data-module="graph">📊 图</button>
+            <button class="module-btn" data-module="sort">📈 排序</button>
+            <button class="module-btn" data-module="search">🔎 查找</button>
+        </div>
+
+        <div class="content-area">
+            <!-- 1. 哈希表 -->
+            <div id="hashContent" class="module-content active">
+                <div class="config-bar">
+                    <div class="config-item">
+                        <label>📐 哈希函数</label>
+                        <div class="value" id="hashDivisor">key % 7</div>
+                    </div>
+                    <div class="config-item">
+                        <label>📊 表长</label>
+                        <div class="value" id="tableSize">10</div>
+                    </div>
+                    <div class="config-item">
+                        <label>⚡ 冲突策略</label>
+                        <div class="value" id="probeType">平方探测</div>
+                    </div>
+                </div>
+                <div id="hashTable" class="hash-table"></div>
+                <div class="stats-row">
+                    <div class="stat-card">📦 装载因子: <span id="loadFactor">0</span></div>
+                    <div class="stat-card">📌 已插入: <span id="filledCount">0</span></div>
+                </div>
+                <div class="stats-row">
+    <div class="stat-card" style="background:#e84393">🔍 ASL(成功): <span id="aslSuccess">0</span></div>
+    <div class="stat-card" style="background:#e84393">📝 ASL(插入): <span id="aslInsert">0</span></div>
+</div>
+                <div class="info-card">💡 哈希表通过哈希函数将key映射到数组索引，冲突时使用探测方法。</div>
+            </div>
+
+            <!-- 2. 链表 -->
+            <div id="listContent" class="module-content">
+                <div id="linkedList" class="linked-list-visual">链表为空</div>
+                <div class="info-card">💡 链表由节点组成，每个节点包含值和指向下一节点的指针。</div>
+            </div>
+
+            <!-- 3. 栈 -->
+            <div id="stackContent" class="module-content">
+                <div id="stackContainer" class="stack-container">栈为空</div>
+                <div class="info-card">💡 栈是后进先出(LIFO)结构。</div>
+            </div>
+
+            <!-- 4. 队列 -->
+            <div id="queueContent" class="module-content">
+                <div id="queueContainer" class="queue-container">队列为空</div>
+                <div class="info-card">💡 队列是先进先出(FIFO)结构。</div>
+            </div>
+
+            <!-- 5. 二叉树 -->
+            <div id="treeContent" class="module-content">
+                <div class="stats-row">
+                    <div class="stat-card">🌲 中序遍历: <span id="inorderTraversal">空</span></div>
+                    <div class="stat-card">📏 左小右大</div>
+                </div>
+                <div id="treeVisual" class="graph-visual" style="text-align:center">二叉树为空</div>
+                <div class="info-card">💡 二叉搜索树：左子树 &lt; 根节点 &lt; 右子树。</div>
+            </div>
+
+            <!-- 6. 堆 -->
+            <div id="heapContent" class="module-content">
+                <div class="stats-row">
+                    <div class="stat-card">🗃️ 最小堆</div>
+                    <div class="stat-card">📏 父节点 ≤ 子节点</div>
+                </div>
+                <div id="heapContainer" class="heap-container">堆为空</div>
+                <div class="info-card">💡 最小堆：堆顶是最小值。</div>
+            </div>
+
+            <!-- 7. 图 -->
+            <div id="graphContent" class="module-content">
+                <div class="stats-row">
+                    <div class="stat-card">📊 邻接表存储</div>
+                    <div class="stat-card" id="graphStats">顶点数: 0</div>
+                </div>
+                <div id="graphVisual" class="graph-visual">图为空</div>
+                <div class="info-card">💡 图由顶点和边组成。</div>
+            </div>
+
+            <!-- 8. 排序 -->
+            <div id="sortContent" class="module-content">
+                <div class="sort-input-area">
+                    <input type="text" id="sortArrayInput" placeholder="输入数组，如 5,2,8,1,9">
+                </div>
+                <div class="sort-buttons">
+                    <button class="sort-btn" data-sort="bubble">🫧 冒泡排序</button>
+                    <button class="sort-btn" data-sort="quick">⚡ 快速排序</button>
+                </div>
+                <div id="sortResult" class="sort-result">点击按钮执行排序</div>
+                <div class="info-card">💡 排序算法演示。</div>
+            </div>
+
+            <!-- 9. 查找 -->
+            <div id="searchContent" class="module-content">
+                <div class="sort-input-area">
+                    <input type="text" id="searchArrayInput" placeholder="输入数组，如 5,2,8,1,9">
+                    <input type="text" id="searchTargetInput" placeholder="要查找的数字">
+                </div>
+                <div class="sort-buttons">
+                    <button class="sort-btn" data-search="linear">🔍 线性查找</button>
+                    <button class="sort-btn" data-search="binary">🎯 二分查找</button>
+                </div>
+                <div id="searchResult" class="sort-result">点击按钮执行查找</div>
+                <div class="info-card">💡 线性查找O(n)，二分查找O(log n)。</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 右侧聊天面板 -->
+    <div class="chat-panel">
+        <h3>🤖 StructurAI · 数据结构教学助手</h3>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot-message">
+                👋 你好！我是 <strong>StructurAI</strong>，数据结构课程教学智能体。<br><br>
+                💬 试试输入：<strong>插入 5</strong> 或 <strong>修改哈希函数为 key % 13</strong>
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="chatInput" placeholder="输入你的问题..." onkeypress="if(event.key==='Enter') sendMessage()">
+            <button onclick="sendMessage()">发送</button>
+        </div>
+    </div>
+</div>
+
+<script src="/static/js/main.js"></script>
+</body>
+</html>
